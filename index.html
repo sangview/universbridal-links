@@ -210,7 +210,9 @@
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
     function item({ icon, label, sub, url }, primary = false) {
-      return `<li><a class="btn${primary ? " primary" : ""}" href="${esc(url)}" target="_blank" rel="noopener">
+      // Nom du clic dans les statistiques GoatCounter : clic-whatsapp, clic-instagram…
+      const track = "clic-" + (icon === "globe" ? "site-web" : icon);
+      return `<li><a class="btn${primary ? " primary" : ""}" href="${esc(url)}" target="_blank" rel="noopener" data-goatcounter-click="${esc(track)}" data-goatcounter-title="${esc(label)}">
         ${svg(icon, "ico")}
         <span class="label">${esc(label)}${sub ? `<span class="sub">${esc(sub)}</span>` : ""}</span>
         ${arrow}
@@ -227,5 +229,8 @@
       item({ icon: "whatsapp", label: wa.label, sub: wa.sub, url: waUrl }, true) +
       PROFILE.links.map(l => item(l)).join("");
   </script>
+
+  <!-- Statistiques (visites et clics) : https://universbridal.goatcounter.com -->
+  <script data-goatcounter="https://universbridal.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
